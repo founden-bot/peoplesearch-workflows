@@ -1,0 +1,261 @@
+{
+  "name": "Build a candidate list for a role with verified work emails from a plain-English search into Google Sheets",
+  "flow": [
+    {
+      "id": 1,
+      "module": "app#peoplesearch-im:findPeople",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "query": "Senior backend engineers in Amsterdam",
+        "limit": "10"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {}
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "app#peoplesearch-im:getWorkEmail",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "id": "{{1.id}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        },
+        "restore": {
+          "parameters": {
+            "__IMTCONN__": {}
+          }
+        }
+      },
+      "filter": {
+        "name": "A person was found",
+        "conditions": [
+          [
+            {
+              "a": "{{1.id}}",
+              "o": "exist"
+            }
+          ]
+        ]
+      },
+      "onerror": [
+        {
+          "id": 92,
+          "module": "builtin:Resume",
+          "version": 1,
+          "parameters": {},
+          "mapper": {
+            "emailStatus": "{{2.error.message}}"
+          },
+          "metadata": {
+            "designer": {
+              "x": 300,
+              "y": 300
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "mapper": {
+        "from": "drive",
+        "mode": "select",
+        "values": {
+          "0": "{{1.profile.name}}",
+          "1": "{{1.profile.title}}",
+          "2": "{{1.profile.company}}",
+          "3": "{{1.profile.companyWebsite}}",
+          "4": "{{1.profile.location}}",
+          "5": "{{1.profile.linkedinUrl}}",
+          "6": "{{2.email}}",
+          "7": "{{2.emailStatus}}"
+        },
+        "sheetId": "",
+        "spreadsheetId": "",
+        "tableFirstRow": "A1:Z1",
+        "includesHeaders": true,
+        "insertDataOption": "INSERT_ROWS",
+        "valueInputOption": "USER_ENTERED",
+        "insertUnformatted": false
+      },
+      "module": "google-sheets:addRow",
+      "version": 2,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        },
+        "restore": {
+          "expect": {
+            "from": {},
+            "mode": {},
+            "sheetId": {},
+            "spreadsheetId": {},
+            "tableFirstRow": {
+              "nested": [
+                {
+                  "name": "values",
+                  "spec": [
+                    {
+                      "name": "0",
+                      "type": "text"
+                    },
+                    {
+                      "name": "1",
+                      "type": "text"
+                    },
+                    {
+                      "name": "2",
+                      "type": "text"
+                    },
+                    {
+                      "name": "3",
+                      "type": "text"
+                    },
+                    {
+                      "name": "4",
+                      "type": "text"
+                    },
+                    {
+                      "name": "5",
+                      "type": "text"
+                    },
+                    {
+                      "name": "6",
+                      "type": "text"
+                    },
+                    {
+                      "name": "7",
+                      "type": "text"
+                    },
+                    {
+                      "name": "8",
+                      "type": "text"
+                    },
+                    {
+                      "name": "9",
+                      "type": "text"
+                    },
+                    {
+                      "name": "10",
+                      "type": "text"
+                    },
+                    {
+                      "name": "11",
+                      "type": "text"
+                    },
+                    {
+                      "name": "12",
+                      "type": "text"
+                    },
+                    {
+                      "name": "13",
+                      "type": "text"
+                    },
+                    {
+                      "name": "14",
+                      "type": "text"
+                    },
+                    {
+                      "name": "15",
+                      "type": "text"
+                    },
+                    {
+                      "name": "16",
+                      "type": "text"
+                    },
+                    {
+                      "name": "17",
+                      "type": "text"
+                    },
+                    {
+                      "name": "18",
+                      "type": "text"
+                    },
+                    {
+                      "name": "19",
+                      "type": "text"
+                    },
+                    {
+                      "name": "20",
+                      "type": "text"
+                    },
+                    {
+                      "name": "21",
+                      "type": "text"
+                    },
+                    {
+                      "name": "22",
+                      "type": "text"
+                    },
+                    {
+                      "name": "23",
+                      "type": "text"
+                    },
+                    {
+                      "name": "24",
+                      "type": "text"
+                    },
+                    {
+                      "name": "25",
+                      "type": "text"
+                    }
+                  ],
+                  "type": "collection"
+                }
+              ]
+            },
+            "includesHeaders": {},
+            "insertDataOption": {
+              "mode": "chose"
+            },
+            "valueInputOption": {
+              "mode": "chose"
+            },
+            "insertUnformatted": {
+              "mode": "chose"
+            }
+          },
+          "parameters": {
+            "__IMTCONN__": {}
+          }
+        }
+      },
+      "parameters": {}
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "designer": {
+      "orphans": []
+    },
+    "scenario": {
+      "dlq": false,
+      "slots": null,
+      "dataloss": false,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "roundtrips": 1,
+      "sequential": false,
+      "confidential": false,
+      "freshVariables": false,
+      "autoCommitTriggerLast": true
+    }
+  }
+}
