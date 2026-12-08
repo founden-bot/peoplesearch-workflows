@@ -1,0 +1,91 @@
+{
+  "name": "PeopleSearch.im Clay HTTP API Enrichment Recipes",
+  "version": "1.0.0",
+  "docs": "https://peoplesearch.im/developers/clay",
+  "auth": {
+    "header": "Authorization",
+    "value": "Bearer {{YOUR_PEOPLESEARCH_API_KEY}}",
+    "get_key": "https://peoplesearch.im/developers"
+  },
+  "rate_limit_rps": 5,
+  "recipes": [
+    {
+      "id": "account-decision-makers",
+      "title": "Find decision makers + verified work emails for a company domain",
+      "method": "POST",
+      "endpoint": "https://peoplesearch.im/api/v1/deliver",
+      "cost": "1 credit per profile + 1 credit per verified email found (misses refunded automatically)",
+      "body": {
+        "query": "VP of Sales, Head of Growth, or Founder",
+        "filters": {
+          "company_domains": ["{{Company Domain}}"]
+        },
+        "count": 3,
+        "withEmail": true
+      },
+      "map_columns": [
+        "people[0].name",
+        "people[0].title",
+        "people[0].email",
+        "people[0].emailCertainty",
+        "people[0].linkedinUrl"
+      ]
+    },
+    {
+      "id": "work-email-waterfall",
+      "title": "Work email finder waterfall column (name + domain)",
+      "method": "POST",
+      "endpoint": "https://peoplesearch.im/api/v1/tools",
+      "cost": "2 credits per verified work email found, 0 credits on a miss",
+      "body": {
+        "tool": "work-email-finder",
+        "input": {
+          "firstname": "{{First Name}}",
+          "lastname": "{{Last Name}}",
+          "companyOrDomain": "{{Company Domain}}"
+        }
+      },
+      "map_columns": [
+        "result.email",
+        "result.certainty",
+        "result.found"
+      ]
+    },
+    {
+      "id": "linkedin-email-enricher",
+      "title": "Verified work email from LinkedIn profile URL",
+      "method": "POST",
+      "endpoint": "https://peoplesearch.im/api/v1/tools",
+      "cost": "3 credits per verified work email found, 0 credits on a miss",
+      "body": {
+        "tool": "linkedin-email-finder",
+        "input": {
+          "url": "{{LinkedIn Profile URL}}"
+        }
+      },
+      "map_columns": [
+        "result.email",
+        "result.certainty",
+        "result.found"
+      ]
+    },
+    {
+      "id": "email-verifier",
+      "title": "Live SMTP work email verifier",
+      "method": "POST",
+      "endpoint": "https://peoplesearch.im/api/v1/tools",
+      "cost": "1 credit per check",
+      "body": {
+        "tool": "email-verifier",
+        "input": {
+          "email": "{{Work Email}}"
+        }
+      },
+      "map_columns": [
+        "result.status",
+        "result.certainty",
+        "result.deliverable"
+      ]
+    }
+  ]
+}
