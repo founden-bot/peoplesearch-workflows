@@ -1,0 +1,61 @@
+# PeopleSearch.im workflows: n8n, Make, Clay and Python recipes for verified work emails
+
+Copy-paste automations for [PeopleSearch.im](https://peoplesearch.im): find the decision makers at a list of companies, enrich a sheet of names with verified work emails, build a lead list from a plain-English search, and verify email lists. Every recipe calls the PeopleSearch.im REST API with your API key. Searching is free; a person costs 1 credit and their verified work email 1 more, refunded when none is found. New accounts get 10 free credits.
+
+Get a key: https://peoplesearch.im/developers
+
+## A list of companies to the people at each (the account-list job)
+
+| Where | Recipe |
+| --- | --- |
+| Website, no code | [Company List to Contacts](https://peoplesearch.im/tools/company-list): upload a CSV, preview free, get the people with emails |
+| n8n | [`n8n/account-research-google-sheets.json`](n8n/account-research-google-sheets.json): research target accounts every morning (Companies tab in, Contacts tab out) |
+| Python | [`python/company_list_to_contacts.py`](python/company_list_to_contacts.py): a CSV of companies in, a CSV of contacts with emails out, standard library only |
+| Clay | [`clay/README.md`](clay/README.md#the-right-contacts-at-an-account): the right contacts at an account, as an HTTP API column |
+| Claude | The connector's prompt "Find decision makers at a list of companies" (https://peoplesearch.im/mcp) |
+
+## n8n
+
+Import a file with **Import from File** (or Import from URL with the raw link). The workflows use n8n's HTTP Request node, or the verified community node [n8n-nodes-peoplesearch](https://www.npmjs.com/package/n8n-nodes-peoplesearch).
+
+- [`n8n/account-research-google-sheets.json`](n8n/account-research-google-sheets.json): Research target accounts every morning
+- [`n8n/enrich-google-sheet.json`](n8n/enrich-google-sheet.json): Enrich a Google Sheet of names and companies with verified work emails
+- [`n8n/lead-list-google-sheets.json`](n8n/lead-list-google-sheets.json): Build a lead list in Google Sheets from a plain-English search
+
+## Make
+
+Create a scenario, open the three-dot menu, **Import Blueprint**, and pick the file. Then connect Google (or HubSpot) and a PeopleSearch.im connection (your API key).
+
+| Blueprint | What it does | Cost |
+| --- | --- | --- |
+| [`make/enrich-contacts-google-sheets.json`](make/enrich-contacts-google-sheets.json) | **Add a verified work email to every contact in a Google Sheet.** Watches a sheet of your own contacts. For each new row it looks up that person's verified work email from their name and company, and writes the email and how sure it is back to the same row. | 2 credits for each email found, nothing when none is found |
+| [`make/enrich-contacts-hubspot.json`](make/enrich-contacts-hubspot.json) | **Add a verified work email to new HubSpot contacts that have none.** Watches HubSpot for new contacts. When one has a name and a company or website but no email, it looks up that person's verified work email and writes it to the contact record. Contacts that already have an email are skipped and cost nothing. | 2 credits for each email found, nothing when none is found. Each run looks at up to 10 new contacts |
+| [`make/lead-list-google-sheets.json`](make/lead-list-google-sheets.json) | **Build a sales lead list from a plain-English search.** Describes the people you want in plain English, finds them, looks up each one's verified work email and adds a row per person to a Google Sheet: name, job title, company, website, location, LinkedIn profile, email and how sure the email is. | 1 credit per person found, and 1 credit more for each verified email, refunded when none is found (2 credits for a person with an email) |
+| [`make/candidate-list-google-sheets.json`](make/candidate-list-google-sheets.json) | **Build a candidate list for a role.** The same scenario aimed at sourcing: describe the role, the level and the place, and each person who fits lands in your sheet with their LinkedIn profile and a verified work email, ready for your outreach tool or ATS import. | 1 credit per person found, and 1 credit more for each verified email, refunded when none is found (2 credits for a person with an email) |
+| [`make/work-email-webhook.json`](make/work-email-webhook.json) | **Find a work email from any CRM, form or script.** Gives you a web address that takes a first name, last name and company as JSON and answers with the person's verified work email, job title and LinkedIn profile. Call it from a CRM workflow, a form or your own code. | 2 credits for each email found, nothing when none is found |
+| [`make/lead-list-webhook.json`](make/lead-list-webhook.json) | **Get a lead list with verified emails from one web request.** Send a plain-English search and a limit to a web address and get back a list of people with their verified work emails as JSON, for a workflow that fills a CRM or an outreach tool. | 1 credit per person found, and 1 credit more for each verified email, refunded when none is found |
+| [`make/list-email-webhook.json`](make/list-email-webhook.json) | **Find verified work emails for a whole list of people from one web request.** Send a list of people (first name, last name and company each) to a web address in one request, and get the list back as JSON with each person's verified work email, how sure it is and their LinkedIn profile, in the order you sent them. For a spreadsheet script, a CRM export or an outreach tool that holds a list. If the account runs out of credits partway, the rest of the list still comes back, each with how to add credits. | 2 credits for each email found, nothing for a person with none |
+| [`make/verify-list-webhook.json`](make/verify-list-webhook.json) | **Verify a whole list of email addresses from one web request.** Send a list of email addresses before you email them, and get each one's verdict back as JSON (deliverable, undeliverable, risky or unknown) with the reason, checked against the domain's mail servers and the mailbox itself without sending anything. | 1 credit per mailbox checked, nothing for an address that is malformed or whose domain takes no email |
+
+In Make's template gallery: [Find a verified work email for a name and company sent to a webhook](https://www.make.com/en/templates/20381-find-verified-work-emails-for-people-in-google-sheets-with-peoplesearch-im); [Build a lead list with verified work emails from a plain-English search sent to a webhook](https://www.make.com/en/templates/20382-build-a-lead-list-in-google-sheets-from-a-plain-english-search-with-peoplesearch-im).
+
+## Clay
+
+[`clay/README.md`](clay/README.md): HTTP API column recipes (work email from name and domain, LinkedIn profile, email from a LinkedIn URL, the right contacts at an account).
+
+## Python
+
+```bash
+export PEOPLESEARCH_API_KEY=sk_sift_...
+python3 python/company_list_to_contacts.py companies.csv --who "Head of sales or VP of sales" --per 2 > contacts.csv
+```
+
+The full SDK and CLI: https://github.com/founden-bot/peoplesearch-python
+
+## AI agents (MCP)
+
+Remote MCP server: `https://peoplesearch.im/api/mcp` (ChatGPT app, Claude connector, Cursor, any MCP client). Local stdio bridge: `npx peoplesearch-mcp` (https://github.com/founden-bot/peoplesearch-mcp).
+
+## License
+
+MIT. The recipes are free to copy and change. The data comes from PeopleSearch.im under its terms: https://peoplesearch.im/legal/terms
