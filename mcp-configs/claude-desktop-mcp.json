@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "peoplesearch": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "peoplesearch-mcp"
+      ],
+      "env": {
+        "PEOPLESEARCH_API_KEY": "sk_sift_YOUR_KEY"
+      }
+    }
+  }
+}
