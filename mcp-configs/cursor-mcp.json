@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "peoplesearch": {
+      "url": "https://peoplesearch.im/api/mcp",
+      "headers": {
+        "Authorization": "Bearer sk_sift_YOUR_KEY"
+      }
+    }
+  }
+}
