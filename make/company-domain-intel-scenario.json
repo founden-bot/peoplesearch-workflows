@@ -1,0 +1,43 @@
+{
+  "name": "PeopleSearch.im - Bulk Company & Domain Intelligence (Make.com)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "google-sheets:watchRows",
+      "version": 2,
+      "parameters": {},
+      "mapper": {
+        "limit": 10
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    },
+    {
+      "id": 2,
+      "module": "peoplesearch-im:enrichCompanyDomain",
+      "version": 1,
+      "mapper": {
+        "domain": "{{1.`0`}}"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true
+    },
+    "notes": "Uses the approved Make.com PeopleSearch.im app with your API key and prepaid credits ($19-$299 at https://peoplesearch.im/pricing)."
+  }
+}
