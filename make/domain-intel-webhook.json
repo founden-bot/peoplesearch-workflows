@@ -1,0 +1,60 @@
+{
+  "name": "PeopleSearch.im Live Company & Domain Intelligence (Webhook -> Enriched JSON)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "hook": "PASTE_YOUR_MAKE_WEBHOOK_ID"
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      },
+      "mapper": {
+        "url": "https://peoplesearch.im/api/v1/tools/company-intel?domain={{1.domain}}",
+        "method": "get",
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "Bearer PASTE_YOUR_SK_SIFT_KEY"
+          }
+        ],
+        "parseResponse": true
+      }
+    },
+    {
+      "id": 3,
+      "module": "gateway:WebhookRespond",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      },
+      "mapper": {
+        "status": "200",
+        "body": "{{2.data}}"
+      }
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "notes": "Calls PeopleSearch.im 24/7 zero-provider Company & Domain Intelligence (1 credit/domain; $5 Trial = 100-150 credits at https://peoplesearch.im/pricing)."
+  }
+}
