@@ -1,0 +1,84 @@
+{
+  "name": "Enrich a Google Sheet of Company Domains with Live Contacts, Tech Stack, WHOIS & Email DNS (PeopleSearch.im)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-manual",
+      "name": "Run workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [200, 300]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "documentId": { "__rl": true, "mode": "id", "value": "PASTE_YOUR_GOOGLE_SHEET_ID" },
+        "sheetName": { "__rl": true, "mode": "name", "value": "Domains" }
+      },
+      "id": "sheets-read",
+      "name": "Read Company Domains",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://peoplesearch.im/api/v1/tools/company-intel",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            { "name": "domain", "value": "={{ $json.domain }}" }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Authorization", "value": "Bearer {{ $env.PEOPLESEARCH_API_KEY }}" }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "peoplesearch-company-intel",
+      "name": "PeopleSearch.im Company Intel (1 cr/domain)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": { "__rl": true, "mode": "id", "value": "PASTE_YOUR_GOOGLE_SHEET_ID" },
+        "sheetName": { "__rl": true, "mode": "name", "value": "Domains" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "domain": "={{ $('Read Company Domains').item.json.domain }}",
+            "company_name": "={{ $json.result?.record?.title || '' }}",
+            "summary": "={{ $json.result?.record?.subtitle || '' }}",
+            "website": "={{ $json.result?.record?.url || '' }}",
+            "credits_left": "={{ $json.balance }}"
+          },
+          "matchingColumns": ["domain"]
+        }
+      },
+      "id": "sheets-write",
+      "name": "Write Enriched Intelligence",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [960, 300]
+    }
+  ],
+  "connections": {
+    "Run workflow": { "main": [[{ "node": "Read Company Domains", "type": "main", "index": 0 }]] },
+    "Read Company Domains": { "main": [[{ "node": "PeopleSearch.im Company Intel (1 cr/domain)", "type": "main", "index": 0 }]] },
+    "PeopleSearch.im Company Intel (1 cr/domain)": { "main": [[{ "node": "Write Enriched Intelligence", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "notes": "Requires a free PeopleSearch.im API key from https://peoplesearch.im/developers (10 free credits included; one-time credit packs from $5 for 100-150 domains at https://peoplesearch.im/pricing, never expire)."
+  }
+}
