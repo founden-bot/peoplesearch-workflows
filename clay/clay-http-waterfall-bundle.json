@@ -1,0 +1,53 @@
+{
+  "name": "PeopleSearch.im 4-Step Clay HTTP API Waterfall",
+  "docs": "https://peoplesearch.im/developers/clay",
+  "pricing": "https://peoplesearch.im/pricing ($19 Starter / $50 Scale / $150 Agency / $299 Enterprise Bulk, never expire)",
+  "columns": [
+    {
+      "step": 1,
+      "name": "24/7 Company & Domain Intel",
+      "method": "GET",
+      "url": "https://peoplesearch.im/api/v1/tools/company-intel?domain={{Company Domain}}",
+      "credits": 1
+    },
+    {
+      "step": 2,
+      "name": "Find Decision Makers + Verified Emails",
+      "method": "POST",
+      "url": "https://peoplesearch.im/api/v1/deliver",
+      "body": {
+        "query": "Head of Sales or Founder",
+        "filters": {
+          "company_domains": [
+            "{{Company Domain}}"
+          ]
+        },
+        "count": 2,
+        "withEmail": true
+      },
+      "credits": "1-2 per person; unfound emails refunded"
+    },
+    {
+      "step": 3,
+      "name": "Email Finder by Name & Company",
+      "method": "POST",
+      "url": "https://peoplesearch.im/api/v1/tools",
+      "body": {
+        "tool": "email-finder",
+        "input": {
+          "firstName": "{{First Name}}",
+          "lastName": "{{Last Name}}",
+          "domainOrCompany": "{{Company Domain}}"
+        }
+      },
+      "credits": 2
+    },
+    {
+      "step": 4,
+      "name": "Live Email Provider & DMARC Check",
+      "method": "GET",
+      "url": "https://peoplesearch.im/api/v1/tools/email-provider?domain={{Company Domain}}",
+      "credits": 1
+    }
+  ]
+}
