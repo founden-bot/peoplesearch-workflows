@@ -1,0 +1,14 @@
+{
+  "name": "airtable-peoplesearch",
+  "version": "1.0.0",
+  "description": "Zero-dependency Airtable Scripting Extension and Automation scripts for PeopleSearch.im: enrich Leads with verified work emails and discover decision makers for target Accounts.",
+  "license": "MIT",
+  "homepage": "https://peoplesearch.im/developers/airtable",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/founden-bot/airtable-peoplesearch.git"
+  },
+  "scripts": {
+    "test": "node --test test/scripts.test.mjs"
+  }
+}
