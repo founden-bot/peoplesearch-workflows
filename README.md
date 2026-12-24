@@ -74,3 +74,11 @@ Use the same PeopleSearch.im API key and shared credit balance ($0 seat fees) ac
 - **Perplexity (Desktop, Comet, Sonar workflows):** [Perplexity MCP Prospecting Guide](https://peoplesearch.im/mcp/perplexity)
 - **Gemini CLI:** Official Gemini CLI Extensions Gallery (`gemini extensions install https://github.com/founden-bot/peoplesearch-mcp`)
 - **Pricing:** 10 free credits on signup, Monthly Rollover Plans from $19/mo (unused credits roll over, cancel anytime), or non-expiring packs from $5 at [peoplesearch.im/pricing](https://peoplesearch.im/pricing).
+
+## HubSpot Operations Hub Custom Code Actions (`hubspot/`)
+
+Zero-dependency Node.js 20 workflow actions to find verified work emails for HubSpot Contacts, verify addresses before sequences, and discover decision makers for target HubSpot Companies (guide: https://peoplesearch.im/developers/hubspot).
+
+## Airtable Scripting Extension & Automations (`airtable/`)
+
+Zero-dependency Airtable scripts to enrich Leads tables with verified work emails, auto-enrich new rows in Airtable Automations, and populate Contacts from a Companies table (guide: https://peoplesearch.im/developers/airtable).
