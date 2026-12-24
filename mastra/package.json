@@ -1,0 +1,17 @@
+{
+  "name": "mastra-peoplesearch",
+  "version": "1.0.0",
+  "description": "Zero-dependency PeopleSearch.im tools and @mastra/mcp MCPClient configuration for Mastra AI agents.",
+  "type": "module",
+  "main": "./index.mjs",
+  "license": "MIT",
+  "homepage": "https://peoplesearch.im/developers/cookbooks/mastra",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/founden-bot/peoplesearch-workflows.git",
+    "directory": "mastra"
+  },
+  "scripts": {
+    "test": "node --test test/mastra.test.mjs"
+  }
+}
