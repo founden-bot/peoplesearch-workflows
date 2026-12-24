@@ -1,0 +1,91 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "peoplesearch",
+  "title": "PeopleSearch.im",
+  "description": "Search B2B professionals in plain English, reveal LinkedIn profiles, find live-verified work emails, and verify email deliverability from Raycast.",
+  "icon": "extension-icon.png",
+  "author": "peoplesearch",
+  "categories": [
+    "Productivity",
+    "Communication",
+    "Data"
+  ],
+  "license": "MIT",
+  "platforms": [
+    "macOS",
+    "Windows"
+  ],
+  "preferences": [
+    {
+      "name": "apiKey",
+      "title": "PeopleSearch.im API Key",
+      "description": "Create a free key (10 starter credits) at https://peoplesearch.im/developers",
+      "type": "password",
+      "required": true,
+      "placeholder": "sk_sift_..."
+    }
+  ],
+  "commands": [
+    {
+      "name": "search-people",
+      "title": "Search People",
+      "subtitle": "PeopleSearch.im",
+      "description": "Search professionals in plain English (free preview) and reveal verified work emails and LinkedIn profiles.",
+      "mode": "view",
+      "keywords": [
+        "people",
+        "linkedin",
+        "leads",
+        "recruiting",
+        "sales",
+        "work email"
+      ]
+    },
+    {
+      "name": "find-work-email",
+      "title": "Find Work Email",
+      "subtitle": "PeopleSearch.im",
+      "description": "Enter a person's name and company or domain to find and copy their live-verified work email.",
+      "mode": "view",
+      "keywords": [
+        "email finder",
+        "work email",
+        "contact",
+        "b2b"
+      ]
+    },
+    {
+      "name": "verify-email",
+      "title": "Verify Email Address",
+      "subtitle": "PeopleSearch.im",
+      "description": "Check live mail-server deliverability for any email address.",
+      "mode": "view",
+      "keywords": [
+        "email verifier",
+        "smtp",
+        "deliverability",
+        "bounce"
+      ]
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.93.0",
+    "@raycast/utils": "^1.19.1"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.11",
+    "@types/node": "22.10.2",
+    "@types/react": "19.0.1",
+    "eslint": "^9.16.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish",
+    "test": "node --experimental-strip-types --test test/api.test.mts"
+  }
+}
