@@ -1,0 +1,16 @@
+{
+  "name": "peoplesearch",
+  "description": "PeopleSearch.im API key for people search and verified work emails",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "api_key": {
+        "type": "string",
+        "description": "PeopleSearch.im API key starting with sk_sift_ (from https://peoplesearch.im/developers)",
+        "password": true
+      }
+    },
+    "required": ["api_key"]
+  }
+}
