@@ -82,3 +82,15 @@ Zero-dependency Node.js 20 workflow actions to find verified work emails for Hub
 ## Airtable Scripting Extension & Automations (`airtable/`)
 
 Zero-dependency Airtable scripts to enrich Leads tables with verified work emails, auto-enrich new rows in Airtable Automations, and populate Contacts from a Companies table (guide: https://peoplesearch.im/developers/airtable).
+
+## Windmill TypeScript Scripts (`windmill/`)
+
+Zero-dependency TypeScript (Bun) scripts and `peoplesearch` Resource Type schema for Windmill flows (guide: https://peoplesearch.im/developers/windmill).
+
+## Mastra AI Agent Tools & MCP (`mastra/`)
+
+Hosted `@mastra/mcp` MCPClient configuration and zero-dependency Mastra agent tools (cookbook: https://peoplesearch.im/developers/cookbooks/mastra).
+
+## Raycast Extension (`raycast/`)
+
+Open-source MIT Raycast extension for macOS & Windows with Search People, Find Work Email, and Verify Email commands (guide: https://peoplesearch.im/developers/raycast).
