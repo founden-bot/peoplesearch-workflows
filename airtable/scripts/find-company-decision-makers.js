@@ -14,6 +14,7 @@ const linkedinField = await input.fieldAsync("LinkedIn URL field:", contactsTabl
 
 const companies = await companiesTable.selectRecordsAsync({ fields: [domainField] });
 const toCreate = [];
+const notChecked = []; // refused or unreachable: not the same as nobody found
 
 for (const row of companies.records) {
   const company = row.getCellValueAsString(domainField).trim();
@@ -41,7 +42,11 @@ for (const row of companies.records) {
     output.markdown(`**Out of credits.** Top up at ${data.topUpUrl || "https://peoplesearch.im/pricing"}.`);
     break;
   }
-  if (!res.ok) continue;
+  if (!res.ok) {
+    notChecked.push(company);
+    output.text(`Not checked: ${company}. ${data.message || `HTTP ${res.status}`}`);
+    continue;
+  }
 
   for (const item of data.profiles || []) {
     const p = item.profile || {};
@@ -62,3 +67,4 @@ for (let i = 0; i < toCreate.length; i += 50) {
 }
 
 output.markdown(`Created **${toCreate.length}** contacts with verified work emails.`);
+if (notChecked.length) output.markdown(`**Not checked, nothing charged:** ${notChecked.join(", ")}. Run the script again on a table with only these.`);
