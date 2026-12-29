@@ -3,7 +3,7 @@
 Bulk enrich a CSV of company domains via PeopleSearch.im 24/7 Public-Data API.
 1 credit per enriched domain (unreachable domains refunded automatically).
 Get an API key (10 free credits) at https://peoplesearch.im/developers
-Buy one-time credit packs from $5 (never expire) at https://peoplesearch.im/pricing
+Buy one-time credit packs from $5 (valid for 12 months) at https://peoplesearch.im/pricing
 
 Usage:
   export PEOPLESEARCH_API_KEY="sk_sift_..."

@@ -17,4 +17,4 @@ Use Zapier Webhooks (GET) or the PeopleSearch.im Zapier app with your API key to
 - Authoritative RDAP/WHOIS creation date, domain age, and registrar
 - Open ATS job postings (Greenhouse, Lever, Ashby, Workable, Personio)
 
-Get your API key and prepaid credits ($19 to $299, never expire): https://peoplesearch.im/developers
+Get your API key and prepaid credits ($19 to $299, valid for 12 months): https://peoplesearch.im/developers

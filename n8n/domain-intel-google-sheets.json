@@ -79,6 +79,6 @@
   "settings": { "executionOrder": "v1" },
   "meta": {
     "templateCredsSetupCompleted": false,
-    "notes": "Requires a free PeopleSearch.im API key from https://peoplesearch.im/developers (10 free credits included; one-time credit packs from $5 for 100-150 domains at https://peoplesearch.im/pricing, never expire)."
+    "notes": "Requires a free PeopleSearch.im API key from https://peoplesearch.im/developers (10 free credits included; one-time credit packs from $5 for 100-150 domains at https://peoplesearch.im/pricing, valid for 12 months)."
   }
 }

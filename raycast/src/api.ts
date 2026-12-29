@@ -66,7 +66,7 @@ async function postJson<T>(
     return {
       ok: false,
       code: "out_of_credits",
-      message: "Out of credits. Top up from $5 (credits never expire).",
+      message: "Out of credits. Top up from $5 (credits are valid for 12 months from purchase).",
       refillUrl: typeof json.topUpUrl === "string" ? json.topUpUrl : `${API_BASE}/pricing`,
     };
   }
