@@ -107,10 +107,11 @@ test("find-company-decision-makers: queries /api/v1/deliver with newOnly and cre
   const code = readScript("find-company-decision-makers.js");
   const created = [];
   let sentBody = null;
+  const said = [];
 
   const companiesTable = {
     async selectRecordsAsync() {
-      return { records: [{ id: "c1", getCellValueAsString: () => "stripe.com" }] };
+      return { records: ["busy.com", "stripe.com"].map((site) => ({ id: site, getCellValueAsString: () => site })) };
     },
   };
   const contactsTable = {
@@ -129,6 +130,7 @@ test("find-company-decision-makers: queries /api/v1/deliver with newOnly and cre
     fetch: async (_url, init) => {
       sentBody = JSON.parse(init.body);
       assert.equal(init.headers["User-Agent"], "peoplesearch-airtable");
+      if (sentBody.filters.company_domains[0] === "busy.com") return new Response("busy", { status: 503 });
       return new Response(
         JSON.stringify({
           ok: true,
@@ -145,7 +147,7 @@ test("find-company-decision-makers: queries /api/v1/deliver with newOnly and cre
       fieldAsync: async () => fields[fi++],
     },
     output: {
-      markdown: () => {},
+      markdown: (line) => said.push(line),
       text: () => {},
     },
   });
@@ -155,4 +157,5 @@ test("find-company-decision-makers: queries /api/v1/deliver with newOnly and cre
   assert.deepEqual(sentBody.filters.company_domains, ["stripe.com"]);
   assert.equal(created.length, 1);
   assert.equal(created[0].fields.email, "sam@stripe.com");
+  assert.match(said.at(-1), /Not checked, nothing charged:\*\* busy\.com/, "a refused company is named, never passed over");
 });
