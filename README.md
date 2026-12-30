@@ -9,6 +9,7 @@ Get a key: https://peoplesearch.im/developers
 | Where | Recipe |
 | --- | --- |
 | Website, no code | [Company List to Contacts](https://peoplesearch.im/tools/company-list): upload a CSV, preview free, get the people with emails |
+| n8n | [`n8n/first-list.json`](n8n/first-list.json): start here: one person at each of your companies, with their work email (paste it on the canvas, add your key, run it) |
 | n8n | [`n8n/account-research-google-sheets.json`](n8n/account-research-google-sheets.json): research target accounts every morning (Companies tab in, Contacts tab out) |
 | Python | [`python/company_list_to_contacts.py`](python/company_list_to_contacts.py): a CSV of companies in, a CSV of contacts with emails out, standard library only |
 | Clay | [`clay/README.md`](clay/README.md#the-right-contacts-at-an-account): the right contacts at an account, as an HTTP API column |
@@ -16,8 +17,9 @@ Get a key: https://peoplesearch.im/developers
 
 ## n8n
 
-Import a file with **Import from File** (or Import from URL with the raw link). The workflows use n8n's HTTP Request node, or the verified community node [n8n-nodes-peoplesearch](https://www.npmjs.com/package/n8n-nodes-peoplesearch).
+Import a file with **Import from File** (or Import from URL with the raw link). The workflows use n8n's HTTP Request node, or the verified community node [n8n-nodes-peoplesearch](https://www.npmjs.com/package/n8n-nodes-peoplesearch). Your key, and where it goes: [peoplesearch.im/developers/n8n](https://peoplesearch.im/developers/n8n).
 
+- [`n8n/first-list.json`](n8n/first-list.json): Start here: one person at each of your companies, with their work email
 - [`n8n/account-research-google-sheets.json`](n8n/account-research-google-sheets.json): Research target accounts every morning
 - [`n8n/enrich-google-sheet.json`](n8n/enrich-google-sheet.json): Enrich a Google Sheet of names and companies with verified work emails
 - [`n8n/lead-list-google-sheets.json`](n8n/lead-list-google-sheets.json): Build a lead list in Google Sheets from a plain-English search

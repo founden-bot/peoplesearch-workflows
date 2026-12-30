@@ -1,0 +1,159 @@
+{
+  "name": "Find one person at each company, with their work email (PeopleSearch.im)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "fl1",
+      "name": "When you press Execute",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Your companies: one website per line.\nreturn `\nhubspot.com\nnotion.so\nfigma.com\n`.split('\\n').map((line) => line.trim()).filter(Boolean).map((company) => ({ json: { company } }));"
+      },
+      "id": "fl2",
+      "name": "Your companies",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "person",
+        "operation": "deliver",
+        "query": "={{ 'Head of Sales or VP Sales at ' + $json.company }}",
+        "count": 1,
+        "withEmail": true
+      },
+      "id": "fl3",
+      "name": "Find the person (PeopleSearch.im)",
+      "type": "n8n-nodes-peoplesearch.peopleSearch",
+      "typeVersion": 1,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f0",
+              "name": "Name",
+              "type": "string",
+              "value": "={{ $json.profile?.name ?? '' }}"
+            },
+            {
+              "id": "f1",
+              "name": "Job title",
+              "type": "string",
+              "value": "={{ $json.profile?.title ?? '' }}"
+            },
+            {
+              "id": "f2",
+              "name": "Company",
+              "type": "string",
+              "value": "={{ $json.profile?.company ?? '' }}"
+            },
+            {
+              "id": "f3",
+              "name": "Email",
+              "type": "string",
+              "value": "={{ $json.profile?.email ?? '' }}"
+            },
+            {
+              "id": "f4",
+              "name": "Email status",
+              "type": "string",
+              "value": "={{ $json.profile?.emailStatus ?? '' }}"
+            },
+            {
+              "id": "f5",
+              "name": "LinkedIn",
+              "type": "string",
+              "value": "={{ $json.profile?.linkedinUrl ?? '' }}"
+            },
+            {
+              "id": "f6",
+              "name": "Location",
+              "type": "string",
+              "value": "={{ $json.profile?.location ?? '' }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "fl4",
+      "name": "Your list",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Your first list: one person at each company, with their work email\n\n1. Open **Find the person (PeopleSearch.im)** and choose your PeopleSearch.im credential (paste your key from peoplesearch.im/developers/n8n).\n2. Press **Execute workflow**. Three companies cost at most 6 of your 10 free credits: 1 a person, 1 for a verified email, refunded when none is found.\n3. Put your own companies in **Your companies**, and the role you want in the description.\n\nAdd a Google Sheets, Airtable or CRM node at the end to keep the list.",
+        "height": 300,
+        "width": 620
+      },
+      "id": "fl5",
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -340
+      ]
+    }
+  ],
+  "connections": {
+    "When you press Execute": {
+      "main": [
+        [
+          {
+            "node": "Your companies",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Your companies": {
+      "main": [
+        [
+          {
+            "node": "Find the person (PeopleSearch.im)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find the person (PeopleSearch.im)": {
+      "main": [
+        [
+          {
+            "node": "Your list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
