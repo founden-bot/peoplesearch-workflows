@@ -1,0 +1,8 @@
+role_family,completed_lookups,verified_emails_found,not_found_auto_refunded,hit_rate_pct,effective_credits_per_verified_email_lookup
+recruiting_hr_talent,18,11,7,61.1,1.0
+c_suite_founders_owners,225,135,90,60.0,1.0
+finance_ops_legal,20,11,9,55.0,1.0
+general_b2b_research_other,515,283,232,55.0,1.0
+sales_marketing_growth,160,64,96,40.0,1.0
+engineering_product,15,5,10,33.3,1.0
+all_external_30d,953,509,444,53.4,1.0
