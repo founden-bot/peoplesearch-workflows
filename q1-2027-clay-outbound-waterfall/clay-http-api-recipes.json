@@ -1,0 +1,84 @@
+{
+  "schema": "peoplesearch.im/clay-http-api-recipes/v1",
+  "docs": "https://peoplesearch.im/developers/clay",
+  "pricing": "https://peoplesearch.im/pricing",
+  "headers": {
+    "Authorization": "Bearer sk_sift_YOUR_API_KEY",
+    "Content-Type": "application/json"
+  },
+  "rateLimitPerSecond": 5,
+  "recipes": [
+    {
+      "id": "find-decision-makers-at-company",
+      "name": "Find Decision Makers + Verified Work Emails at Account",
+      "method": "POST",
+      "endpoint": "https://peoplesearch.im/api/v1/companies/people",
+      "body": {
+        "companies": ["{{Company Domain}}"],
+        "role": "VP Sales or Head of RevOps",
+        "perCompany": 2,
+        "withEmail": true,
+        "newOnly": true
+      },
+      "mapColumns": ["companies[0].people[0].name", "companies[0].people[0].title", "companies[0].people[0].email", "companies[0].people[0].linkedinUrl"]
+    },
+    {
+      "id": "work-email-waterfall",
+      "name": "Work Email Waterfall (Name + Company Domain, Miss Refunded)",
+      "method": "POST",
+      "endpoint": "https://peoplesearch.im/api/v1/emails",
+      "body": {
+        "people": [
+          {
+            "name": "{{Full Name}}",
+            "company": "{{Company Domain}}"
+          }
+        ]
+      },
+      "mapColumns": ["results[0].email", "results[0].found", "results[0].miss"]
+    },
+    {
+      "id": "linkedin-to-work-email",
+      "name": "LinkedIn URL to Verified Work Email",
+      "method": "POST",
+      "endpoint": "https://peoplesearch.im/api/v1/linkedin/email",
+      "body": {
+        "url": "{{LinkedIn URL}}"
+      },
+      "mapColumns": ["result.email", "result.found", "result.miss"]
+    },
+    {
+      "id": "new-decision-makers-q1",
+      "name": "New-in-Role Decision Makers (Started in Last 6 Months)",
+      "method": "POST",
+      "endpoint": "https://peoplesearch.im/api/v1/deliver",
+      "body": {
+        "query": "VP Marketing or Head of Growth at {{Company Domain}}",
+        "count": 3,
+        "maxRoleMonths": 6,
+        "roleRecencyMode": "new_hire",
+        "withEmail": true,
+        "newOnly": true
+      },
+      "mapColumns": ["people[0].name", "people[0].title", "people[0].email", "people[0].linkedinUrl"]
+    },
+    {
+      "id": "verify-work-email",
+      "name": "Live SMTP Email Verification",
+      "method": "POST",
+      "endpoint": "https://peoplesearch.im/api/v1/verify-email",
+      "body": {
+        "email": "{{Work Email}}"
+      },
+      "mapColumns": ["result.status", "result.deliverable", "result.mxValid"]
+    },
+    {
+      "id": "company-tech-stack-and-jobs",
+      "name": "Company Live Tech Stack + ATS Jobs Check",
+      "method": "GET",
+      "endpoint": "https://peoplesearch.im/api/v1/tech-stack?domain={{Company Domain}}",
+      "body": null,
+      "mapColumns": ["technologies", "analytics", "crm"]
+    }
+  ]
+}
