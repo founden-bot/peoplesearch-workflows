@@ -1,0 +1,45 @@
+{
+  "name": "peoplesearch-recruiting",
+  "version": "1.0.1",
+  "description": "Zero-dependency Q1 recruiting and hiring-manager sourcing CLI, SDK, and AI Agent Skill for PeopleSearch.im: find hiring managers from Greenhouse/Lever/Ashby postings, source candidates with live SMTP-verified work emails (61.1% recruiting/HR hit rate), and export ATS-ready CSVs with $0 seat fees.",
+  "type": "module",
+  "main": "index.mjs",
+  "bin": {
+    "peoplesearch-recruiting": "bin/cli.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "bin/cli.mjs",
+    "SKILL.md",
+    "skills/",
+    "README.md"
+  ],
+  "keywords": [
+    "peoplesearch",
+    "recruiting",
+    "hiring-manager",
+    "talent-sourcing",
+    "work-email-finder",
+    "greenhouse",
+    "lever",
+    "ashby",
+    "ats",
+    "b2b-email-finder",
+    "claude-code-skill",
+    "gemini-cli",
+    "mcp"
+  ],
+  "license": "MIT",
+  "homepage": "https://peoplesearch.im/tools/hiring-manager-finder",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/peoplesearch-workflows.git",
+    "directory": "q1-2027-recruiting-kit"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/recruiting.test.mjs"
+  }
+}
