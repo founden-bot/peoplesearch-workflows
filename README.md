@@ -148,3 +148,6 @@ Procure PeopleSearch.im under the Standard Contract for AWS Marketplace (`$0.04/
 - **Proxycurl Drop-in Replacement:** `npm install peoplesearch-proxycurl-shim@1.2.0`
 - **Airtable Recruiting & Outbound Scripts (`airtable/`):** `npm install airtable-peoplesearch@1.0.1`
 - **HubSpot Operations Hub RevOps Actions (`hubspot/`):** `npm install hubspot-peoplesearch@1.0.1`
+- **AWS Strands Agents + Amazon Bedrock & Anthropic Claude Agent SDK Examples:** https://github.com/founden-bot/peoplesearch-python/tree/main/examples
+- **Official MCP Registry (`v1.10.2`) & OCI Docker MCP Image:** `im.peoplesearch/email-finder` | `ghcr.io/founden-bot/peoplesearch-mcp:0.1.1`
+- **Open Agent Discovery & AI Docs:** [Global A2A Registry](https://www.a2a-registry.org/agent/im.peoplesearch.peoplesearchim) | [Context7 AI Docs](https://context7.com/founden-bot/peoplesearch-workflows) | [skills.sh](https://skills.sh/founden-bot/peoplesearch-claude-gemini-perplexity-kit)
