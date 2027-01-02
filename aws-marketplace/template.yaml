@@ -1,0 +1,38 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  PeopleSearch.im AWS Marketplace B2B People Search & Verified Work Email Enricher
+  for Amazon Bedrock Agents, EventBridge, and Step Functions.
+
+Parameters:
+  PeopleSearchApiKey:
+    Type: String
+    NoEcho: true
+    Description: PeopleSearch.im API key (sk_sift_...) linked to your AWS Marketplace subscription.
+
+Resources:
+  PeopleSearchEnricherFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: peoplesearch-aws-marketplace-enricher
+      Runtime: python3.12
+      Handler: lambda_enricher.lambda_handler
+      CodeUri: .
+      Timeout: 90
+      MemorySize: 256
+      Environment:
+        Variables:
+          PEOPLESEARCH_API_KEY: !Ref PeopleSearchApiKey
+          PEOPLESEARCH_API_BASE: https://peoplesearch.im
+
+  BedrockInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref PeopleSearchEnricherFunction
+      Action: lambda:InvokeFunction
+      Principal: bedrock.amazonaws.com
+
+Outputs:
+  LambdaFunctionArn:
+    Description: Attach this Lambda ARN to your Amazon Bedrock Agent Action Group
+    Value: !GetAtt PeopleSearchEnricherFunction.Arn
