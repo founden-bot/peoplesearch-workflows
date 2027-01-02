@@ -1,0 +1,4 @@
+company_domain,target_role,decision_maker_name,title,verified_work_email,linkedin_url
+linear.app,VP of Sales or Head of Growth,"=PEOPLESEARCH_DECISION_MAKERS(A2,B2,1)",,,
+vercel.com,Head of Recruiting,"=PEOPLESEARCH_DECISION_MAKERS(A3,B3,1)",,,
+anthropic.com,Head of Developer Relations,"=PEOPLESEARCH_DECISION_MAKERS(A4,B4,1)",,,
