@@ -128,3 +128,13 @@ Launch directly in your browser (Part 1 runs with zero account and zero API key)
 - **Claude, Gemini & Perplexity MCP Agent:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/peoplesearch-python/blob/main/examples/notebooks/q1_claude_gemini_perplexity_mcp_agent.ipynb) (Anthropic Claude tool schemas, Google ADK, Perplexity & Remote MCP `https://peoplesearch.im/api/mcp`)
 
 **Q1 2027 Billing & Procurement:** Start with 10 free credits, a **$5 Trial pack (150 credits w/ +50% welcome bonus)**, **Growth Monthly Rollover ($39.20 Month 1 through Jan 15, then $49/mo for 1,800 rollover credits, cancel in 1 click)** at [peoplesearch.im/pricing?billing=monthly](https://peoplesearch.im/pricing?billing=monthly), or metered hourly enterprise billing (**$0.04/credit**, AWS Standard Contract) on [AWS Marketplace](https://peoplesearch.im/developers/aws-marketplace). Audited Q1 2027 accuracy dataset: [DOI 10.5281/zenodo.25889070](https://zenodo.org/records/25889070).
+
+
+## AWS Marketplace Starter Kit (Amazon Bedrock Agents, AWS Lambda, SAM)
+
+Procure PeopleSearch.im under the Standard Contract for AWS Marketplace (`$0.04/credit` metered hourly, product code `2o34wh4q0a4kp908kxg5k170k`) and deploy in 3 minutes:
+
+- [`aws-marketplace/README.md`](aws-marketplace/README.md): Setup guide and live Q1 2027 accuracy numbers
+- [`aws-marketplace/bedrock-action-group-openapi.yaml`](aws-marketplace/bedrock-action-group-openapi.yaml): OpenAPI 3.0 Action Group schema for Amazon Bedrock Agents
+- [`aws-marketplace/lambda_enricher.py`](aws-marketplace/lambda_enricher.py): Zero-dependency Python 3.12 AWS Lambda handler for Bedrock Agents, EventBridge, and Step Functions
+- [`aws-marketplace/template.yaml`](aws-marketplace/template.yaml): AWS SAM / CloudFormation template
