@@ -2,6 +2,11 @@
 
 Copy-paste automations for [PeopleSearch.im](https://peoplesearch.im): find the decision makers at a list of companies, enrich a sheet of names with verified work emails, build a lead list from a plain-English search, and verify email lists. Every recipe calls the PeopleSearch.im REST API with your API key. Searching is free; a person costs 1 credit and their verified work email 1 more, refunded when none is found. New accounts get 10 free credits.
 
+
+## Perplexity, Claude, and Gemini CLI Playbook (2027)
+- **Full Remote MCP Playbook & Prompt Pack:** [`perplexity-claude-gemini-mcp/README.md`](./perplexity-claude-gemini-mcp/README.md) (Streamable HTTP OAuth 2.1 at `https://peoplesearch.im/api/mcp`, Gemini CLI extension `gemini extensions install https://github.com/founden-bot/peoplesearch-mcp`, copy-paste Q1 recruiting and sales-ops prompts, and transparent 2027 `$5-$499` credit-pack pricing with `$0` seat fees and automatic refunds on unfound emails).
+- **Open 2027 Benchmark Dataset (JSON + CSV):** [Zenodo DOI 10.5281/zenodo.25887307](https://zenodo.org/record/25887307)
+
 Get a key: https://peoplesearch.im/developers
 
 ## A list of companies to the people at each (the account-list job)
