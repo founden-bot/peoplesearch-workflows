@@ -1,0 +1,74 @@
+{
+  "name": "Q1 2027 Weekly Newly-Hired Decision-Makers (PeopleSearch.im)",
+  "nodes": [
+    {
+      "id": "trigger-weekly",
+      "name": "Every Monday 8am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "peoplesearch-ndm",
+      "name": "Find Newly Hired Decision-Makers",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://peoplesearch.im/api/v1/deliver",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{ $env.PEOPLESEARCH_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"query\": \"VP of Sales or CRO at B2B SaaS companies in the United States with 50-500 employees\", \"count\": 20, \"maxRoleMonths\": 3, \"roleRecencyMode\": \"new_hire\", \"withEmail\": true, \"newOnly\": true}"
+      }
+    }
+  ],
+  "connections": {
+    "Every Monday 8am": {
+      "main": [
+        [
+          {
+            "node": "Find Newly Hired Decision-Makers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
