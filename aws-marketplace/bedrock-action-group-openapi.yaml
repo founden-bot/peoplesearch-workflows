@@ -1,0 +1,139 @@
+openapi: 3.0.3
+info:
+  title: PeopleSearch.im Amazon Bedrock Agent Action Group
+  version: 1.0.0
+  description: >
+    Pay-as-you-go B2B people search, company decision-maker lookup, and live SMTP-verified
+    work email enrichment backed by PeopleSearch.im (AWS Marketplace product code
+    2o34wh4q0a4kp908kxg5k170k, $0.04/credit metered hourly).
+paths:
+  /search:
+    post:
+      operationId: searchPeoplePreview
+      summary: Preview matching B2B professionals for free (0 credits)
+      description: >
+        Search a global B2B database in plain English or structured filters. Always run a free
+        preview or count_only check before spending credits.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - query
+              properties:
+                query:
+                  type: string
+                  description: Plain-English description such as "VP of Sales at US SaaS companies"
+                limit:
+                  type: integer
+                  description: Number of masked previews to return (1 to 25)
+                count_only:
+                  type: boolean
+                  description: Set true to return only the total match count (0 credits)
+      responses:
+        "200":
+          description: Free masked search previews and match count
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  total:
+                    type: integer
+                  results:
+                    type: array
+                    items:
+                      type: object
+  /companies/people:
+    post:
+      operationId: findDecisionMakersAtCompanies
+      summary: Find decision-makers with verified work emails across up to 25 companies
+      description: >
+        Find the same role across a batch of company domains in one API call. Companies with
+        no match cost 0 credits, and unfound work emails are refunded automatically.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - companies
+                - who
+              properties:
+                companies:
+                  type: array
+                  items:
+                    type: string
+                  description: Up to 25 company domains (e.g. ["stripe.com", "linear.app"])
+                who:
+                  type: string
+                  description: Target role such as "VP of Sales or Head of Talent"
+                perCompany:
+                  type: integer
+                  description: Max matches per company (1 to 10)
+                withEmail:
+                  type: boolean
+                  description: Look up live SMTP-verified work emails (refunded on miss)
+                newOnly:
+                  type: boolean
+                  description: Skip profiles already unlocked by this account
+                maxCredits:
+                  type: integer
+                  description: Hard per-call credit ceiling
+      responses:
+        "200":
+          description: Unlocked decision-makers with verified work emails
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  charged:
+                    type: integer
+                  balance:
+                    type: integer
+                  profiles:
+                    type: array
+                    items:
+                      type: object
+  /work-email:
+    post:
+      operationId: findVerifiedWorkEmail
+      summary: Find a live-verified work email by full name and company domain
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - firstName
+                - lastName
+                - company
+              properties:
+                firstName:
+                  type: string
+                lastName:
+                  type: string
+                company:
+                  type: string
+                  description: Company domain or name (e.g. stripe.com)
+      responses:
+        "200":
+          description: Live-verified work email result (2 credits if found, 0 if not found)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  email:
+                    type: string
