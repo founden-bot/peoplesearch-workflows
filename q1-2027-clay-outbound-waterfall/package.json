@@ -1,0 +1,46 @@
+{
+  "name": "clay-peoplesearch",
+  "version": "1.0.1",
+  "description": "Zero-dependency Clay HTTP API recipes, outbound email waterfall CLI, and AI Agent Skill for PeopleSearch.im: enrich Clay tables and export Verified-only CSVs for Instantly, Smartlead, Lemlist, and HubSpot from $5 with automatic miss refunds and $0 seat fees.",
+  "type": "module",
+  "main": "index.mjs",
+  "bin": {
+    "clay-peoplesearch": "bin/cli.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "bin/cli.mjs",
+    "templates/",
+    "SKILL.md",
+    "skills/",
+    "README.md"
+  ],
+  "keywords": [
+    "clay",
+    "peoplesearch",
+    "outbound",
+    "email-waterfall",
+    "instantly",
+    "smartlead",
+    "lemlist",
+    "work-email-finder",
+    "b2b-prospecting",
+    "apollo-alternative",
+    "claude-code-skill",
+    "gemini-cli",
+    "mcp"
+  ],
+  "license": "MIT",
+  "homepage": "https://peoplesearch.im/developers/clay",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/peoplesearch-workflows.git",
+    "directory": "q1-2027-clay-outbound-waterfall"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/clay.test.mjs"
+  }
+}
