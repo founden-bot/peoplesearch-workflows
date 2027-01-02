@@ -24,6 +24,11 @@ No annual seat contracts. Start with 10 free credits (up to 5 full profiles with
 4. **Weekly Q1 New-Hire Outbound Workflow for n8n** (`q1-new-decision-makers-weekly.json`)
    - Import directly into n8n Cloud or self-hosted n8n alongside `n8n-nodes-peoplesearch`.
 
+5. **Multi-API Prospect & Account Research Pipeline** (`prospect_research_pipeline.py`)
+   - Step 1: Finds target decision-makers with live-verified work emails via PeopleSearch.im (`POST /api/v1/deliver`).
+   - Step 2: Enriches each unique prospect domain with live homepage Markdown (`POST /v1/scrape`) and recent Google News headlines (`POST /v1/search`, `vertical="news"`) using [Suprsonic](https://suprsonic.ai/get-api-key) (a sister developer API also built by O-mega Enterprise, Inc.; 25 free credits, one-time packs from $9).
+   - Outputs a ready-to-personalize JSON dossier per contact, caching company lookups per domain.
+
 ## Quick Start
 
 1. Get a free API key at [peoplesearch.im/developers#api-keys](https://peoplesearch.im/developers#api-keys) (10 free credits included; new accounts get +50% Welcome bonus credits on their first one-time pack within 7 days).
