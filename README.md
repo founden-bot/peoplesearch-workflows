@@ -118,3 +118,13 @@ Measured across **1,000 external production searches** (**85.7% match rate**: **
 - [OSINT & Due-Diligence Investigator Playbook](accuracy-benchmark-q1-2027/playbooks/osint-investigator-workflow.md)
 - [Zero-Dependency Python 25-Domain Batch Researcher](accuracy-benchmark-q1-2027/playbooks/b2b-researcher-batch.py)
 - Machine-readable CSV/JSON: [role_hit_rates_q1_2027.csv](accuracy-benchmark-q1-2027/data/role_hit_rates_q1_2027.csv), [query_match_rates_q1_2027.csv](accuracy-benchmark-q1-2027/data/query_match_rates_q1_2027.csv), [accuracy_summary_q1_2027.json](accuracy-benchmark-q1-2027/data/accuracy_summary_q1_2027.json)
+
+## Run Worked Q1 2027 Examples in One Click (Google Colab, Free Keyless Previews)
+
+Launch directly in your browser (Part 1 runs with zero account and zero API key):
+
+- **Q1 Recruiting & Hiring Manager Sprint:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/peoplesearch-python/blob/main/examples/notebooks/q1_recruiting_hiring_manager_sprint.ipynb) (`find_hiring_manager`, `deliver_people(..., new_only=True)`, CSV export)
+- **25-Domain B2B Company-List Enrichment:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/peoplesearch-python/blob/main/examples/notebooks/q1_b2b_company_list_enrichment.ipynb) (`POST /api/v1/companies/people`, 0 credits on empty companies, CSV export)
+- **Claude, Gemini & Perplexity MCP Agent:** [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/founden-bot/peoplesearch-python/blob/main/examples/notebooks/q1_claude_gemini_perplexity_mcp_agent.ipynb) (Anthropic Claude tool schemas, Google ADK, Perplexity & Remote MCP `https://peoplesearch.im/api/mcp`)
+
+**Q1 2027 Billing & Procurement:** Start with 10 free credits, a **$5 Trial pack (150 credits w/ +50% welcome bonus)**, **Growth Monthly Rollover ($39.20 Month 1 through Jan 15, then $49/mo for 1,800 rollover credits, cancel in 1 click)** at [peoplesearch.im/pricing?billing=monthly](https://peoplesearch.im/pricing?billing=monthly), or metered hourly enterprise billing (**$0.04/credit**, AWS Standard Contract) on [AWS Marketplace](https://peoplesearch.im/developers/aws-marketplace). Audited Q1 2027 accuracy dataset: [DOI 10.5281/zenodo.25889070](https://zenodo.org/records/25889070).
