@@ -1,14 +1,36 @@
 {
   "name": "hubspot-peoplesearch",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency HubSpot Operations Hub Custom Code actions for PeopleSearch.im: find verified work emails, verify contact emails, and discover decision makers at HubSpot companies.",
   "license": "MIT",
   "homepage": "https://peoplesearch.im/developers/hubspot",
   "repository": {
     "type": "git",
-    "url": "https://github.com/founden-bot/hubspot-peoplesearch.git"
+    "url": "git+https://github.com/founden-bot/peoplesearch-workflows.git",
+    "directory": "hubspot"
   },
   "scripts": {
     "test": "node --test test/actions.test.mjs"
+  },
+  "files": [
+    "actions/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "hubspot",
+    "hubspot-operations-hub",
+    "hubspot-custom-code",
+    "revops",
+    "outbound-sales",
+    "people-search",
+    "email-finder",
+    "email-verification",
+    "b2b-enrichment",
+    "recruiting",
+    "peoplesearch"
+  ],
+  "bugs": {
+    "url": "https://peoplesearch.im/support"
   }
 }

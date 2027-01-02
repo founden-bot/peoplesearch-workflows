@@ -146,3 +146,5 @@ Procure PeopleSearch.im under the Standard Contract for AWS Marketplace (`$0.04/
 - **Windmill Workflows (`windmill/`):** `npm install windmill-peoplesearch@1.0.0`
 - **Vercel AI SDK (Claude / Gemini / Perplexity):** `npm install peoplesearch-ai-sdk@2.2.0`
 - **Proxycurl Drop-in Replacement:** `npm install peoplesearch-proxycurl-shim@1.2.0`
+- **Airtable Recruiting & Outbound Scripts (`airtable/`):** `npm install airtable-peoplesearch@1.0.1`
+- **HubSpot Operations Hub RevOps Actions (`hubspot/`):** `npm install hubspot-peoplesearch@1.0.1`

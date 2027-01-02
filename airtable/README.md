@@ -34,3 +34,9 @@ npm test
 ## License
 
 MIT
+
+## Q1 2027 Verified Accuracy & Self-Serve Pricing
+
+- **Live production accuracy ([DOI 10.5281/zenodo.25889070](https://doi.org/10.5281/zenodo.25889070)):** 85.7% plain-English search match rate, 61.1% verified work-email hit rate for Recruiting/HR roles, 60.0% for C-Suite/Founders, and **100% automatic 1-credit refunds** on email misses.
+- **No seat contracts:** $5 Trial (100 cr; 150 cr with +50% welcome bonus in first 7 days, valid 12 months), $19 Starter (500 cr), **$49/mo Growth Rollover** ($39.20 Month 1, 1,800 cr/mo rolling over 12 months), or **AWS Marketplace** ($0.04/cr): https://peoplesearch.im/pricing
+- **Also works in Claude, Perplexity & Gemini:** https://github.com/founden-bot/peoplesearch-claude-gemini-perplexity-kit (Remote MCP: `https://peoplesearch.im/api/mcp`)
