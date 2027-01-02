@@ -21,7 +21,7 @@ export PEOPLESEARCH_API_KEY="sk_sift_your_key"
 npx clay-peoplesearch --help
 
 # Install as an AI Agent Skill (Claude Code, Gemini CLI, Cursor, Windsurf, Cline)
-npx -y skills add founden-bot/clay-peoplesearch-waterfall
+npx -y skills add founden-bot/peoplesearch-claude-gemini-perplexity-kit --skill clay-peoplesearch
 
 # Or add to your Node.js project
 npm install clay-peoplesearch
