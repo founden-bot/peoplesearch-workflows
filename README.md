@@ -108,3 +108,13 @@ Open-source MIT Raycast extension for macOS & Windows with Search People, Find W
 - **Threshold Auto-Top-Up:** Opt in on any $19 to $499 pack so your balance refills automatically at 50 credits (configurable threshold 5 to 10,000 cr and monthly cap up to $20,000/mo, off anytime).
 - **Verified-only CSV deliverability & zero duplicate spend:** Separate mail-server-confirmed (`Verified`) addresses from uncertain rows, refund unfound emails automatically, skip previously unlocked people (`newOnly` / `new_only`), and download instant Stripe PDF team invoices.
 - **Built for recruiters, outbound sales teams, researchers, and AI-agent developers:** Estimate shared team credit pools at <https://peoplesearch.im/teams?utm_source=github&utm_medium=readme>, or read the [2027 pay-as-you-go contact lookup guide](https://peoplesearch.im/blog/pay-as-you-go-b2b-contact-lookup-without-annual-contracts-2027?utm_source=github&utm_medium=readme).
+
+## Live Q1 2027 People-Finding & Work-Email Accuracy Benchmark
+
+Measured across **1,000 external production searches** (**85.7% match rate**: **89.0%** industry+geo+role, **88.0%** company+role, **80.1%** person-name) and **953 completed external work-email lookups** (**53.4% live verified hit rate**: **61.1%** recruiting/HR, **60.0%** C-suite/founders, **55.0%** finance/ops/legal, **100% automatic 1-credit refund on misses**, **71,035 refunds** all-time):
+
+- [Full Q1 2027 Benchmark & Methodology](accuracy-benchmark-q1-2027/README.md)
+- [Q1 Recruiter & Talent Sourcing Playbook](accuracy-benchmark-q1-2027/playbooks/q1-recruiter-workflow.md)
+- [OSINT & Due-Diligence Investigator Playbook](accuracy-benchmark-q1-2027/playbooks/osint-investigator-workflow.md)
+- [Zero-Dependency Python 25-Domain Batch Researcher](accuracy-benchmark-q1-2027/playbooks/b2b-researcher-batch.py)
+- Machine-readable CSV/JSON: [role_hit_rates_q1_2027.csv](accuracy-benchmark-q1-2027/data/role_hit_rates_q1_2027.csv), [query_match_rates_q1_2027.csv](accuracy-benchmark-q1-2027/data/query_match_rates_q1_2027.csv), [accuracy_summary_q1_2027.json](accuracy-benchmark-q1-2027/data/accuracy_summary_q1_2027.json)
