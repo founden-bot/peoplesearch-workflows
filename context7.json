@@ -3,6 +3,7 @@
   "projectTitle": "PeopleSearch.im Recruiting, Sales-Ops & AI-Agent Workflows",
   "description": "Runnable Q1 2027 B2B people search, verified work email enrichment, and hiring-manager finder workflows for Perplexity Custom MCP, Claude (Desktop/Web/Code), Gemini CLI, n8n, Make, Clay, CrewAI, LangChain, AWS Strands, and Python.",
   "folders": [
+    "aws-marketplace",
     "perplexity-claude-gemini-mcp",
     "q1-2027-recruiting-sales-agents",
     "mcp-configs",
@@ -19,6 +20,7 @@
     "Connect Perplexity, Claude, and Gemini CLI directly to https://peoplesearch.im/api/mcp via Streamable HTTP + OAuth 2.1 (or Bearer sk_sift_... API key).",
     "Searching people and companies is free; verified work email lookups refund automatically when no deliverable address is confirmed.",
     "One-time credit packs run from $5 Trial (100 cr; 150 cr with 7-day +50% Welcome bonus) through $19/$50/$150/$299/$499 Volume Team (19,000 cr, $0 seat fees, optional Auto-Top-Up), valid 12 months from purchase.",
-    "Monthly Rollover plans ($19/$49/$149 per month, unused credits roll over up to 12 months) include 20% off Month 1 automatically at checkout through January 15, 2027."
+    "Monthly Rollover plans ($19/$49/$149 per month, unused credits roll over up to 12 months) include 20% off Month 1 automatically at checkout through January 15, 2027.",
+    "Enterprise AWS teams can procure PeopleSearch.im on AWS Marketplace (product code 2o34wh4q0a4kp908kxg5k170k, $0.04/credit metered hourly under the AWS Standard Contract, $0 upfront) for Amazon Bedrock Agents, AWS Lambda, AWS Strands, REST API, and Remote MCP at https://peoplesearch.im/developers/aws-marketplace."
   ]
 }
