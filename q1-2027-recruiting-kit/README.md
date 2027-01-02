@@ -21,7 +21,7 @@ export PEOPLESEARCH_API_KEY="sk_sift_your_key"
 npx peoplesearch-recruiting --help
 
 # Or install as an AI Agent Skill (Claude Code, Gemini CLI, Cursor, Windsurf, Cline)
-npx -y skills add founden-bot/peoplesearch-recruiting-kit
+npx -y skills add founden-bot/peoplesearch-claude-gemini-perplexity-kit --skill peoplesearch-recruiting
 
 # Or install as an npm dependency
 npm install peoplesearch-recruiting
