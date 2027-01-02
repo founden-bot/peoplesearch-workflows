@@ -1,0 +1,3 @@
+first_name,last_name,company_domain,verified_work_email,smtp_status
+Jane,Doe,stripe.com,"=PEOPLESEARCH_EMAIL(A2,B2,C2)","=PEOPLESEARCH_VERIFY_EMAIL(D2)"
+Alex,Rivera,linear.app,"=PEOPLESEARCH_EMAIL(A3,B3,C3)","=PEOPLESEARCH_VERIFY_EMAIL(D3)"
