@@ -1,5 +1,11 @@
 # PeopleSearch.im workflows: n8n, Make, Clay and Python recipes for verified work emails
 
+## Q1 2027 Recruiting & Clay Outbound CLI Kits (npm + Agent Skills)
+- **Q1 Recruiting & Hiring Manager Sourcing Kit (`q1-2027-recruiting-kit/`)**: Zero-dependency CLI & SDK (`npx peoplesearch-recruiting@1.0.1`) for Greenhouse/Lever/Ashby ATS hiring managers, candidate sourcing (`newOnly: true`), and Verified-only ATS CSV export (measured **61.1%** Recruiting/HR verified email hit rate, 0 credits on misses). Agent Skill: `npx -y skills add founden-bot/peoplesearch-claude-gemini-perplexity-kit --skill peoplesearch-recruiting`.
+- **Clay HTTP API & Outbound Sequencer Waterfall Kit (`q1-2027-clay-outbound-waterfall/`)**: 6 copy-paste Clay HTTP API JSON recipes plus zero-dependency CLI (`npx clay-peoplesearch@1.0.1`) exporting Verified-only CSVs formatted for **Instantly**, **Smartlead**, **Lemlist**, and **Clay** (measured **85.7%** search match rate, **60.0%** C-suite email hit rate, 71,035 misses auto-refunded). Agent Skill: `npx -y skills add founden-bot/peoplesearch-claude-gemini-perplexity-kit --skill clay-peoplesearch`.
+- **Dedicated Non-ChatGPT Assistant Guides**: [Claude MCP](https://peoplesearch.im/mcp/claude) · [Perplexity MCP](https://peoplesearch.im/mcp/perplexity) · [Gemini CLI & Google ADK](https://peoplesearch.im/mcp/gemini) · [Clay HTTP API](https://peoplesearch.im/developers/clay) · [Verified n8n Cloud Node](https://peoplesearch.im/developers/n8n) · [Pricing (from $5, $0 seat fees)](https://peoplesearch.im/pricing)
+
+
 Copy-paste automations for [PeopleSearch.im](https://peoplesearch.im): find the decision makers at a list of companies, enrich a sheet of names with verified work emails, build a lead list from a plain-English search, and verify email lists. Every recipe calls the PeopleSearch.im REST API with your API key. Searching is free; a person costs 1 credit and their verified work email 1 more, refunded when none is found. New accounts get 10 free credits.
 
 
