@@ -1,0 +1,89 @@
+{
+  "dataset": "PeopleSearch.im Live B2B People-Finding & Work-Email Accuracy Benchmark (Q1 2027)",
+  "version": "2027.01.02",
+  "measured_at_utc": "2027-01-02T03:52:00Z",
+  "window": "Rolling 30-day external production traffic (internal & test accounts excluded)",
+  "methodology": {
+    "source": "Production external searches and completed work-email lookups on https://peoplesearch.im",
+    "pii_policy": "Aggregated counts and rates only. Zero personal names, zero email addresses, zero customer identifiers.",
+    "refund_policy": "Every completed work-email lookup that returns not_found automatically refunds 1 credit (0 net credits charged for email misses)."
+  },
+  "search_accuracy_30d": {
+    "sample_size": 1000,
+    "matched_searches": 857,
+    "overall_match_rate_pct": 85.7,
+    "by_query_shape": [
+      {
+        "query_shape": "industry_geo_role",
+        "example_pattern": "VP Sales at B2B SaaS companies in New York",
+        "searches": 400,
+        "matched": 356,
+        "match_rate_pct": 89.0,
+        "avg_profiles_returned_when_matched": 11.3
+      },
+      {
+        "query_shape": "company_role",
+        "example_pattern": "Head of Engineering at stripe.com",
+        "searches": 258,
+        "matched": 227,
+        "match_rate_pct": 88.0,
+        "avg_profiles_returned_when_matched": 7.4
+      },
+      {
+        "query_shape": "person_name",
+        "example_pattern": "Direct person / investigator lookup by name",
+        "searches": 342,
+        "matched": 274,
+        "match_rate_pct": 80.1,
+        "avg_profiles_returned_when_matched": 6.8
+      }
+    ]
+  },
+  "work_email_accuracy_30d": {
+    "completed_lookups": 953,
+    "verified_emails_found": 509,
+    "not_found_auto_refunded": 444,
+    "overall_verified_hit_rate_pct": 53.4,
+    "miss_auto_refund_rate_pct": 100.0,
+    "by_role_family": [
+      { "role_family": "recruiting_hr_talent", "completed_lookups": 18, "verified_emails_found": 11, "hit_rate_pct": 61.1 },
+      { "role_family": "c_suite_founders_owners", "completed_lookups": 225, "verified_emails_found": 135, "hit_rate_pct": 60.0 },
+      { "role_family": "finance_ops_legal", "completed_lookups": 20, "verified_emails_found": 11, "hit_rate_pct": 55.0 },
+      { "role_family": "general_b2b_research_other", "completed_lookups": 515, "verified_emails_found": 283, "hit_rate_pct": 55.0 },
+      { "role_family": "sales_marketing_growth", "completed_lookups": 160, "verified_emails_found": 64, "hit_rate_pct": 40.0 },
+      { "role_family": "engineering_product", "completed_lookups": 15, "verified_emails_found": 5, "hit_rate_pct": 33.3 }
+    ]
+  },
+  "all_time_platform_totals": {
+    "total_searches": 115691,
+    "total_verified_work_emails_found": 25807,
+    "total_automatic_miss_refunds_issued": 71035
+  },
+  "pricing_q1_2027": {
+    "free_signup_credits": 10,
+    "cost_per_full_profile_credits": 1,
+    "cost_per_verified_work_email_credits": 1,
+    "cost_on_email_miss_credits": 0,
+    "one_time_packs": [
+      { "name": "Trial", "price_usd": 5, "credits": 100, "first_pack_welcome_credits": 150, "validity_months": 12 },
+      { "name": "Starter", "price_usd": 19, "credits": 500, "validity_months": 12 },
+      { "name": "Scale", "price_usd": 50, "credits": 1800, "validity_months": 12 },
+      { "name": "Agency", "price_usd": 150, "credits": 5600, "validity_months": 12 }
+    ],
+    "monthly_rollover_plans": [
+      { "name": "Starter Monthly", "price_usd_mo": 19, "q1_month1_usd": 15.2, "credits_per_mo": 600, "rollover_months": 12 },
+      { "name": "Growth Monthly", "price_usd_mo": 49, "q1_month1_usd": 39.2, "credits_per_mo": 1800, "rollover_months": 12 },
+      { "name": "Agency Monthly", "price_usd_mo": 149, "q1_month1_usd": 119.2, "credits_per_mo": 6000, "rollover_months": 12 }
+    ],
+    "q1_promo_ends": "2027-01-15",
+    "aws_marketplace_metered_usd_per_credit": 0.04,
+    "endpoints": {
+      "website": "https://peoplesearch.im",
+      "pricing": "https://peoplesearch.im/pricing",
+      "developers": "https://peoplesearch.im/developers",
+      "mcp": "https://peoplesearch.im/api/mcp",
+      "openapi": "https://peoplesearch.im/openapi.json",
+      "zenodo_doi": "https://zenodo.org/records/25887307"
+    }
+  }
+}
