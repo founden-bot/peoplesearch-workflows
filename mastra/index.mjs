@@ -1,5 +1,5 @@
 /**
- * PeopleSearch.im tools for Mastra AI agents (mastra.ai).
+ * PeopleSearch.im tools for Mastra AI agents (mastra.ai) running on Claude, Gemini, Perplexity, or OpenAI.
  *
  * Works two ways:
  *   1. Native Mastra tools via `createPeopleSearchMastraTools()` (compatible with Mastra's createTool / Agent.tools).
@@ -80,8 +80,8 @@ export function peopleSearchMastraMcpConfig(options = {}) {
 }
 
 /**
- * Returns four Mastra-compatible tool definitions (id, description, execute) that can be
- * passed directly to `createTool(...)` or wrapped in any Mastra Agent.
+ * Returns six Mastra-compatible tool definitions (id, description, execute) for
+ * people search, 25-domain batch enrichment, hiring manager discovery, and live email verification.
  */
 export function createPeopleSearchMastraTools(options = {}) {
   return {
@@ -107,6 +107,49 @@ export function createPeopleSearchMastraTools(options = {}) {
             location: r.location,
           })),
         };
+      },
+    },
+
+    findPeopleAtCompanies: {
+      id: "peoplesearch-find-people-at-companies",
+      description:
+        "Find the same target role across up to 25 company domains in a single call, with optional live-verified work emails (0 credits for empty companies, automatic 1-credit refund on email misses).",
+      execute: async ({ context }) => {
+        const companies = Array.isArray(context?.companies)
+          ? context.companies.map((c) => String(c || "").trim()).filter(Boolean).slice(0, 25)
+          : [];
+        const who = String(context?.who || "VP of Sales or Head of Talent").trim();
+        const perCompany = Math.min(10, Math.max(1, Number(context?.perCompany) || 2));
+        const withEmail = context?.withEmail !== false;
+        if (companies.length === 0) {
+          return { ok: false, error: "missing_companies", message: "Provide 1 to 25 company domains or names." };
+        }
+        const res = await callApi("/api/v1/companies/people", { companies, who, perCompany, withEmail }, options);
+        if (!res.ok) return res;
+        return {
+          ok: true,
+          results: res.data.results || [],
+          left: res.data.left || [],
+          stopped: res.data.stopped || null,
+        };
+      },
+    },
+
+    findHiringManager: {
+      id: "peoplesearch-find-hiring-manager",
+      description:
+        "Find the likely hiring manager for an open role from a job posting URL or role + company name (free preview).",
+      execute: async ({ context }) => {
+        const payload = {};
+        if (context?.url) payload.url = String(context.url).trim();
+        if (context?.role) payload.role = String(context.role).trim();
+        if (context?.company) payload.company = String(context.company).trim();
+        if (!payload.url && !(payload.role && payload.company)) {
+          return { ok: false, error: "missing_inputs", message: "Provide url, or both role and company." };
+        }
+        const res = await callApi("/api/v1/hiring-manager", payload, options);
+        if (!res.ok) return res;
+        return { ok: true, ...res.data };
       },
     },
 

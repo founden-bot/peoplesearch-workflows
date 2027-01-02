@@ -1,15 +1,43 @@
 {
   "name": "mastra-peoplesearch",
   "version": "1.0.0",
-  "description": "Zero-dependency PeopleSearch.im tools and @mastra/mcp MCPClient configuration for Mastra AI agents.",
+  "description": "Zero-dependency PeopleSearch.im tools and @mastra/mcp MCPClient config for Mastra AI agents (Claude, Gemini, Perplexity): plain-English people search, 25-domain batch enrichment, hiring manager lookup, and live-verified work emails.",
   "type": "module",
   "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "mastra",
+    "mastra-mcp",
+    "mcp",
+    "claude",
+    "gemini",
+    "perplexity",
+    "ai-agents",
+    "people-search",
+    "email-finder",
+    "email-verification",
+    "b2b-enrichment",
+    "recruiting",
+    "hiring-manager",
+    "proxycurl-alternative",
+    "peoplesearch"
+  ],
   "license": "MIT",
   "homepage": "https://peoplesearch.im/developers/cookbooks/mastra",
   "repository": {
     "type": "git",
     "url": "https://github.com/founden-bot/peoplesearch-workflows.git",
     "directory": "mastra"
+  },
+  "bugs": {
+    "url": "https://peoplesearch.im/support"
   },
   "scripts": {
     "test": "node --test test/mastra.test.mjs"

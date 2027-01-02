@@ -1,13 +1,36 @@
 {
   "name": "windmill-peoplesearch",
   "version": "1.0.0",
-  "description": "Zero-dependency Windmill TypeScript (Bun) scripts for PeopleSearch.im: find verified work emails, check deliverability, and discover decision makers for target domains.",
+  "description": "Zero-dependency Windmill TypeScript (Bun) scripts for PeopleSearch.im: 25-domain batch people search, hiring manager lookup, live-verified work emails, and deliverability checks.",
+  "files": [
+    "resource-type.json",
+    "scripts/",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "windmill",
+    "windmill-scripts",
+    "bun",
+    "people-search",
+    "email-finder",
+    "email-verification",
+    "b2b-enrichment",
+    "recruiting",
+    "hiring-manager",
+    "outbound-sales",
+    "proxycurl-alternative",
+    "peoplesearch"
+  ],
   "license": "MIT",
   "homepage": "https://peoplesearch.im/developers/windmill",
   "repository": {
     "type": "git",
     "url": "https://github.com/founden-bot/peoplesearch-workflows.git",
     "directory": "windmill"
+  },
+  "bugs": {
+    "url": "https://peoplesearch.im/support"
   },
   "scripts": {
     "test": "node --experimental-strip-types --test test/scripts.test.mts"

@@ -138,3 +138,11 @@ Procure PeopleSearch.im under the Standard Contract for AWS Marketplace (`$0.04/
 - [`aws-marketplace/bedrock-action-group-openapi.yaml`](aws-marketplace/bedrock-action-group-openapi.yaml): OpenAPI 3.0 Action Group schema for Amazon Bedrock Agents
 - [`aws-marketplace/lambda_enricher.py`](aws-marketplace/lambda_enricher.py): Zero-dependency Python 3.12 AWS Lambda handler for Bedrock Agents, EventBridge, and Step Functions
 - [`aws-marketplace/template.yaml`](aws-marketplace/template.yaml): AWS SAM / CloudFormation template
+
+## Claude, Perplexity, Gemini & TypeScript Agent Packages (Q1 2027)
+
+- **Claude Code Skill + Gemini CLI Extension + Perplexity Sonar Kit:** https://github.com/founden-bot/peoplesearch-claude-gemini-perplexity-kit
+- **Mastra AI Agents (`mastra/`):** `npm install mastra-peoplesearch@1.0.0`
+- **Windmill Workflows (`windmill/`):** `npm install windmill-peoplesearch@1.0.0`
+- **Vercel AI SDK (Claude / Gemini / Perplexity):** `npm install peoplesearch-ai-sdk@2.2.0`
+- **Proxycurl Drop-in Replacement:** `npm install peoplesearch-proxycurl-shim@1.2.0`
