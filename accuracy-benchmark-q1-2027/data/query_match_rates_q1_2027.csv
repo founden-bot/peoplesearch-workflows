@@ -1,0 +1,5 @@
+query_shape,searches_30d,matched_searches,zero_result_searches,match_rate_pct,avg_profiles_returned_when_matched
+industry_geo_role,400,356,44,89.0,11.3
+company_role,258,227,31,88.0,7.4
+person_name,342,274,68,80.1,6.8
+all_external_30d,1000,857,143,85.7,8.8
