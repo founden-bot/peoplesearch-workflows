@@ -9,7 +9,8 @@
     "n8n",
     "make",
     "clay-alternative",
-    "python"
+    "python",
+    "accuracy-benchmark-q1-2027"
   ],
   "excludeFiles": [
     "LICENSE"
