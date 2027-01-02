@@ -57,7 +57,7 @@ Or add directly to `~/.gemini/settings.json`:
 }
 ```
 
-Guide: https://peoplesearch.im/mcp/gemini?utm_source=github&utm_medium=workflows&utm_campaign=q1_2027_ai_playbooks
+Guide: https://peoplesearch.im/mcp?utm_source=github&utm_medium=workflows&utm_campaign=q1_2027_ai_playbooks
 
 ## 2. Copy-Paste Recruiting & Sales-Ops Prompts
 
